@@ -1,6 +1,7 @@
 {
   "meta": {
-    "title": "浏览器打开 DSH"
+    "title": "浏览器打开 DSH",
+    "description": "一键在浏览器中打开 DSH"
   },
   "entry": {
     "label": "DSH Web",

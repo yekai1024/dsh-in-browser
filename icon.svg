@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="DSH Web">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".06"/>
+    </linearGradient>
+    <image id="whale" width="27" height="20" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAF0AAABFCAYAAAAo9Oo1AAACwElEQVR4nO2cW26EMAxFIWIb+e9qutiupv9eSCvUjoQQjzzs6+swV5rPsZ0TY4JJmKaHK39+/6w/pM+EdPbWn+YpgHJBJsrXx9xrt8VGi5aJVLnwkkeB0pRZwDV1Uv7B1dbWXuBH/hCTqOIAfSOyhK5h904mQSMkCmDu4teG//K3RION1Guc2hOc2Ne0Z0LG0etr///iTGeB7aV1/DUZf8Vrjg5cOi79lnHt/bXYWCID1667NerhMkcGvlcteK/xpVGAR4l5TYwUNXjNJ2G0huwyZtKkeU1yihJwrUqfKTyyPY0IfCsW8FsfQ5aXFlmC39tOI2c5Q2/+yOZjMj07gD+z9RjoSPDr/69sNL2xGUFyA1ajLxPuHSlb1/BIrf9fWg2PcHXkDvA9EzZrvieMPBGyGa/12n7xDPypLWKzmt66raJFR6Ba/SLiNV8y3i2fenVmm3kTEmydbg2fxWeJ4A9HYrCX5K6jyAbe5YlUjDLwCj4TeNc2gCiBQJeRXl/u70gF0GCy8NUjioaXKGwEZX5TRAmdBcbjoCPB9/jRiPESusejvAC2QHuLKtOfAj6x1lIxBN86IVqsippSnhOTiTJWiwNleRld6Qlni9jiSEwDOxN7fGblham2Rp/0MDVdBsr2VDMo72wXB/AWPqsz3Rv8CJOcol3CEiBGk5rune0C3k9uDr3UmQb43HEC22OHgWmmI8DnzX+Zjr8jrqLuJaMmrFwJXxsQ6n5xCl3rHHyL/RzgWKJZpluD18p6DfDIybstL7XgtbM0D/gtL5M2gEXWT4AvYqBu5ublQ/uYiYDaFZZXDuyrEZrbmQXYJ7KA32SQYU0t4AadJnzoV4EinZSjhM4G3lLaJWbo/SW99xOrm6maUUb4Qrp2N9mYPxFISIGvMgss6vd3ETIPMOLhAmuF+ZZhdNBbuQedg5ye0NQv53bwxUK6ooEAAAAASUVORK5CYII="/>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#tile)"/>
+  <rect x="2.8" y="2.8" width="58.4" height="58.4" rx="14.2" fill="none" stroke="url(#edge)" stroke-width="1.6"/>
+  <rect x="12.5" y="14.5" width="39" height="35" rx="5.5" fill="#ffffff" opacity=".97"/>
+  <path d="M12.5 24h39" stroke="#cbd9f2" stroke-width="2"/>
+  <circle cx="19.5" cy="19.3" r="1.9" fill="#ff6b6b"/>
+  <circle cx="26" cy="19.3" r="1.9" fill="#ffc447"/>
+  <circle cx="32.5" cy="19.3" r="1.9" fill="#4bc98d"/>
+  <use xlink:href="#whale" x="18.5" y="28.5"/>
+</svg>

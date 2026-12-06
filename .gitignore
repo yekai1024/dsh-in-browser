@@ -1,0 +1,6 @@
+# 本地构建与设计辅助脚本，不入库
+tool/
+
+node_modules/
+*.log
+.DS_Store

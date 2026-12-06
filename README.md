@@ -30,4 +30,4 @@ dsh plugin --profile desktop add github:yekai1024/dsh-in-browser
 
 ## License
 
-MIT
+[MIT](LICENSE)

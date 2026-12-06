@@ -1,6 +1,7 @@
 {
   "meta": {
-    "title": "Open DSH in browser"
+    "title": "Open DSH in browser",
+    "description": "Open DSH in browser"
   },
   "entry": {
     "label": "DSH Web",
