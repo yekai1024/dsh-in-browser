@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "title": "浏览器打开 DSH"
+  },
+  "entry": {
+    "label": "DSH Web",
+    "tooltip": "浏览器打开 DSH"
+  },
+  "state": {
+    "failed": "打开失败",
+    "unavailable": "DSH 尚未就绪"
+  }
+}
