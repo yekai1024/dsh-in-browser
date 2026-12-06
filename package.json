@@ -29,8 +29,14 @@
     "index.js",
     "client.js",
     "cordis.patch.yml",
-    "locale/*.json"
+    "locale/*.json",
+    "README.md",
+    "LICENSE"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yekai1024/dsh-in-browser.git"
+  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"

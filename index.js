@@ -44,17 +44,19 @@ function openInDefaultBrowser(url, logger) {
       return
     }
     let settled = false
+    const timers = []
     const finish = (result) => {
       if (settled) return
       settled = true
+      for (const timer of timers) clearTimeout(timer)
       child.unref?.()
       resolve(result)
     }
     child.once('error', (error) => finish({ ok: false, reason: String(error?.message ?? error) }))
     // The launcher only has to survive long enough to hand the URL over; a
     // browser that starts slowly is not a failure of this route.
-    child.once('spawn', () => setTimeout(() => finish({ ok: true }), 400))
-    setTimeout(() => finish({ ok: true }), 1200)
+    child.once('spawn', () => timers.push(setTimeout(() => finish({ ok: true }), 400)))
+    timers.push(setTimeout(() => finish({ ok: true }), 1200))
   })
 }
 
