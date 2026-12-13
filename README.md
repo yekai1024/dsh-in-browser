@@ -26,7 +26,11 @@ dsh plugin --profile desktop add github:yekai1024/dsh-in-browser
 
 ## 兼容性说明
 
-插件通过 DSH 的 `webServer.port` 与 `connection.authenticatedUrl()` 工作，依赖宿主内部接口；DSH 升级后若接口变化，插件可能需要更新。要求 DSH ≥ 0.2.2-rc.5。
+本插件要求 DSH ≥ 0.3.0-rc.1。如果你还在用 0.2.x 或更早的老版本，请安装 v1.0：
+
+```sh
+dsh plugin --profile desktop add dsh-in-browser@1.0.0
+```
 
 ## License
 

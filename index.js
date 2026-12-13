@@ -6,7 +6,7 @@
 import { spawn } from 'node:child_process'
 
 export const name = 'dsh-in-browser'
-export const inject = ['webServer', 'connection']
+export const inject = ['webServer']
 
 const OPEN_PATH = '/dsh-in-browser/open'
 
@@ -60,27 +60,32 @@ function openInDefaultBrowser(url, logger) {
   })
 }
 
-/** The Host's own already-authenticated URL, or undefined when unavailable. */
+/**
+ * Collect the Host's signed entry URL from the credential providers mounted on
+ * this composition. Since DSH 0.3.0-rc.1 the signed URL is contributed by the
+ * Token provider over the `webserver/entry-url` event — the same mechanism the
+ * WebApp uses to hand off the browser at startup — and authentication of this
+ * route itself is enforced by the web server's admission layer.
+ * Returns undefined when the listener has not bound a port yet or no provider
+ * contributed a URL.
+ */
 function authenticatedUrl(ctx) {
-  const connection = Reflect.get(ctx, 'connection')
   const webServer = Reflect.get(ctx, 'webServer')
-  if (typeof connection?.authenticatedUrl !== 'function') return undefined
-  const port = webServer?.port
-  if (typeof port !== 'number') return undefined
-  const protocol = typeof webServer?.protocol === 'string' ? webServer.protocol : 'http:'
-  return connection.authenticatedUrl(`${protocol}//127.0.0.1:${String(port)}`)
-}
-
-/** Reject a request that did not come from an authenticated browser. */
-function rejected(ctx, req, res) {
-  const connection = Reflect.get(ctx, 'connection')
-  const rejection = typeof connection?.requestRejection === 'function'
-    ? connection.requestRejection(req)
-    : undefined
-  if (rejection === undefined) return false
-  res.statusCode = rejection
-  res.end()
-  return true
+  if (typeof webServer?.getOrigin !== 'function') return undefined
+  let origin
+  try {
+    origin = webServer.getOrigin()
+  } catch {
+    return undefined // the listener has not bound a port yet
+  }
+  const entries = []
+  try {
+    ctx.emit(webServer, 'webserver/entry-url', origin, entries)
+  } catch (error) {
+    ctx.logger?.warn?.('dsh-in-browser: entry-url collection failed: %s', String(error))
+    return undefined
+  }
+  return entries.find((entry) => typeof entry?.url === 'string')?.url
 }
 
 function sendJson(res, status, payload) {
@@ -95,7 +100,6 @@ function registerRoutes(ctx) {
     kind: 'exact',
     path: OPEN_PATH,
     handler: async (req, res) => {
-      if (rejected(ctx, req, res)) return
       if (req.method !== 'POST') {
         res.statusCode = 405
         res.setHeader('allow', 'POST')
